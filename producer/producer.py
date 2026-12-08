@@ -28,7 +28,7 @@ def make_order():
     ts = datetime.now(timezone.utc)
     if random.random() < 0.05:                      # late-arriving event
         ts -= timedelta(hours=random.randint(2, 48))
-    order = {
+    Orders = {
         "order_id": str(uuid.uuid4()),
         "customer_id": random.choice(customers),
         "product_id": pid,
@@ -39,23 +39,23 @@ def make_order():
         "event_ts": ts.isoformat(),
     }
     if random.random() < 0.02:
-        order["customer_id"] = "C9999"              # unknown customer
+        Orders["customer_id"] = "C9999"              # unknown customer
     if random.random() < 0.02:
-        order["amount"] = None                      # bad record
-    return order
+        Orders["amount"] = None                      # bad record
+    return Orders
 
-def send(order):
-    producer.produce(TOPIC, key=order["order_id"], value=json.dumps(order),
+def send(Orders):
+    producer.produce(TOPIC, key=Orders["order_id"], value=json.dumps(Orders),
                      callback=on_delivery)
     producer.poll(0)
 
 if __name__ == "__main__":
     total = int(os.getenv("NUM_ORDERS", 500))
     for i in range(total):
-        order = make_order()
-        send(order)
+        Orders = make_order()
+        send(Orders)
         if random.random() < 0.03:                  # duplicate event
-            send(order)
+            send(Orders)
         time.sleep(0.05)
     producer.flush()
-    print(f"Sent {total} orders (plus some duplicates)")
+    print(f"Sent {total} Orders (plus some duplicates)")
