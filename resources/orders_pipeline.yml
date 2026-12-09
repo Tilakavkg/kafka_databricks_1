@@ -10,3 +10,6 @@ resources:
             path: ../src/pipelines/orders_pipeline.py
         - file:
             path: ../src/pipelines/silver.py
+        - file:
+            path: ../src/pipelines/gold.py
+      
