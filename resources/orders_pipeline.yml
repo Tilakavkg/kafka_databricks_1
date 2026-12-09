@@ -8,3 +8,5 @@ resources:
       libraries:
         - file:
             path: ../src/pipelines/orders_pipeline.py
+        - file:
+            path: ../src/pipelines/silver.py
